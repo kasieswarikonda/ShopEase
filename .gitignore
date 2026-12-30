@@ -1,0 +1,38 @@
+# Secrets and local environment (keep .env.example files)
+.env
+backend/.env
+frontend/.env.local
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local databases and test databases
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+npm-debug.log*
+
+# Logs
+*.log
+
+# Runtime uploads (keep the folder itself)
+backend/static/uploads/*
+!backend/static/uploads/.gitkeep
+
+# Downloaded catalogue cache (regenerate with scripts/prepare_seed_data.py)
+backend/data/raw_dummy.json
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
