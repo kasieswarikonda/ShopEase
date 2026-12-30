@@ -61,16 +61,12 @@ success.
 
 ```
 ShopEase/
-├── amplify.yml                 AWS Amplify Hosting build settings (frontend)
-├── AWS_DEPLOY.md               Step-by-step AWS deployment guide
 ├── backend/
 │   ├── main.py                 FastAPI app, CORS, static files, router registration
 │   ├── config.py               Environment settings (.env)
 │   ├── database.py             Engine, session and table creation
 │   ├── seed.py                 Script to create and seed the database
 │   ├── requirements.txt
-│   ├── Dockerfile              Container image for Elastic Beanstalk / ECS
-│   ├── .dockerignore
 │   ├── .env.example            Environment template (copy to .env)
 │   ├── data/seed_products.json Seed catalogue used by the seed service
 │   ├── models/                 SQLAlchemy models (users, catalog, cart, orders, engagement)
@@ -258,21 +254,6 @@ Python 3.14.
 
 The frontend production build was checked with `npm run build` (passes; Vite warns
 about chunk size, which is a size hint only).
-
----
-
-## Deploy to AWS
-
-This repository includes files for an AWS deployment:
-
-- `amplify.yml` builds and hosts the React frontend on **AWS Amplify Hosting**.
-- `backend/Dockerfile` and `backend/.dockerignore` build the API image for
-  **AWS Elastic Beanstalk** (Docker platform) or ECS.
-- The database runs on **Amazon RDS for PostgreSQL**.
-
-See [`AWS_DEPLOY.md`](AWS_DEPLOY.md) for the full guide: RDS setup, backend
-environment variables, CORS, HTTPS, Amplify build settings, checks and cleanup.
-The guide is prepared, but it has not been deployed to AWS yet.
 
 ---
 
