@@ -7,6 +7,7 @@ Swagger UI: http://localhost:8000/docs
 from __future__ import annotations
 
 import logging
+import mimetypes
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -86,6 +87,9 @@ app.add_middleware(
 )
 
 # Serve seeded product images and admin uploads.
+# Some minimal Linux images (for example python:3.12-slim containers) do not know
+# .webp, so register it here to serve product images with the correct Content-Type.
+mimetypes.add_type("image/webp", ".webp")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 for api_router in (

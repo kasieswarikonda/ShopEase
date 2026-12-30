@@ -1,0 +1,18 @@
+# AWS Amplify Hosting build settings for the ShopEase frontend.
+# Keep this file in the repository root when the Amplify app root is the repo root.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd frontend && npm ci
+    build:
+      commands:
+        - cd frontend && npm run build
+  artifacts:
+    baseDirectory: frontend/dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - frontend/node_modules/**/*
